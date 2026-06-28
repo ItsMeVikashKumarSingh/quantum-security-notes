@@ -10,8 +10,8 @@
   <!-- Stable dark Simple theme -->
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/dark.css">
   
-  <!-- Math equations styling -->
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css"/>
+  <!-- KaTeX CSS -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   
   <style>
     :root {
@@ -33,21 +33,33 @@
       subMaxLevel: 2,
       homepage: 'README.md',
       themeColor: '#2563eb',
-      katex: {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ]
-      }
+      plugins: [
+        function (hook) {
+          hook.doneEach(function() {
+            // Wait for DOM to stabilize, then trigger KaTeX auto-render
+            if (typeof renderMathInElement === 'function') {
+              renderMathInElement(document.body, {
+                delimiters: [
+                  {left: "$$", right: "$$", display: true},
+                  {left: "$", right: "$", display: false},
+                  {left: "\\(", right: "\\)", display: false},
+                  {left: "\\[", right: "\\]", display: true}
+                ],
+                throwOnError: false
+              });
+            }
+          });
+        }
+      ]
     }
   </script>
   
   <!-- Docsify Core -->
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   
-  <!-- KaTeX Math engine -->
-  <script src="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
+  <!-- KaTeX Library & Auto-render Extension -->
+  <script src="//cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   
   <!-- Mermaid diagrams engine -->
   <script src="//cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
